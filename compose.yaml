@@ -93,7 +93,7 @@ services:
       - ALL
 
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.165.0
+    image: otel/opentelemetry-collector-contrib:0.166.0
     command: ["--config=/etc/otelcol/config.yaml"]
     volumes:
       - ./infrastructure/otel-collector/config.yaml:/etc/otelcol/config.yaml:ro
@@ -114,7 +114,7 @@ services:
       - "127.0.0.1:3200:3200"
 
   loki:
-    image: grafana/loki:3.7.10
+    image: grafana/loki:3.7.11
     command: ["-config.file=/etc/loki/loki.yaml"]
     volumes:
       - ./infrastructure/loki/loki.yaml:/etc/loki/loki.yaml:ro
@@ -137,7 +137,7 @@ services:
       - "127.0.0.1:9090:9090"
 
   grafana:
-    image: grafana/grafana:13.3.1
+    image: grafana/grafana:13.3.2
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin-lab}
       # Anonymous Editor so Explore works without login. Acceptable only because Grafana binds to 127.0.0.1 and
