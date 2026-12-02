@@ -21,7 +21,7 @@ x-otel-agent-env: &otel-agent-env
 
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     environment:
       POSTGRES_DB: sentinel
       POSTGRES_USER: sentinel
